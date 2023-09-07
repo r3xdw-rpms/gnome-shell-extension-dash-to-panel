@@ -2,8 +2,8 @@
 %global extdir %{_datadir}/gnome-shell/extensions/dash-to-panel@jderose9.github.com
 
 Name:           gnome-shell-extension-%{ename}
-Version:        55
-Release:        3%{?dist}
+Version:        56
+Release:        1%{?dist}
 Summary:        Integrated icon taskbar and status panel for Gnome Shell
 License:        GPL-2.0-or-later
 URL:            https://github.com/home-sweet-gnome/dash-to-panel
@@ -43,6 +43,9 @@ rm -v %{buildroot}%{extdir}/{COPYING,README.md}
 %{_datadir}/glib-2.0/schemas/org.gnome.shell.extensions.%{ename}.gschema.xml
 
 %changelog
+* Thu Sep 07 2023 Dominik Mierzejewski <dominik@greysector.net> - 56-1
+- update to 56
+
 * Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 55-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
 
