@@ -2,13 +2,13 @@
 %global extdir %{_datadir}/gnome-shell/extensions/dash-to-panel@jderose9.github.com
 
 Name:           gnome-shell-extension-%{ename}
-Version:        61
+Version:        62
 Release:        1%{?dist}
 Summary:        Integrated icon taskbar and status panel for Gnome Shell
 License:        GPL-2.0-or-later
 URL:            https://github.com/home-sweet-gnome/dash-to-panel
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-# correct install paths
+# https://github.com/home-sweet-gnome/dash-to-panel/pull/1948
 Patch0:         %{name}-system-install-paths.patch
 BuildArch:      noarch
 BuildRequires:  gettext
@@ -43,6 +43,9 @@ rm -v %{buildroot}%{extdir}/{COPYING,README.md}
 %{_datadir}/glib-2.0/schemas/org.gnome.shell.extensions.%{ename}.gschema.xml
 
 %changelog
+* Fri Apr 05 2024 Dominik Mierzejewski <dominik@greysector.net> - 62-1
+- update to 62 (#2272810)
+
 * Sun Mar 24 2024 Dominik Mierzejewski <dominik@greysector.net> - 61-1
 - update to 61 (#2271317)
 
