@@ -14,7 +14,6 @@ BuildArch:      noarch
 BuildRequires:  gettext
 BuildRequires:  make
 BuildRequires:  %{_bindir}/glib-compile-schemas
-Requires:       clutter
 Requires:       gnome-shell >= 45~rc
 
 %description
