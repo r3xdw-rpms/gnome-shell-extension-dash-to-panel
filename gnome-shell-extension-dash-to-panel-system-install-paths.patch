@@ -1,8 +1,8 @@
-diff -up dash-to-panel-55/Makefile.orig dash-to-panel-55/Makefile
---- dash-to-panel-55/Makefile.orig	2023-03-09 16:32:54.000000000 +0100
-+++ dash-to-panel-55/Makefile	2023-03-15 13:42:54.227368912 +0100
-@@ -10,9 +10,12 @@ EXTRA_IMAGES = highlight_stacked_bg.svg
- TOLOCALIZE =  prefs.js appIcons.js
+diff -up dash-to-panel-68/Makefile.orig dash-to-panel-68/Makefile
+--- dash-to-panel-68/Makefile.orig	2025-03-10 22:57:53.000000000 +0100
++++ dash-to-panel-68/Makefile	2025-03-31 13:30:54.951312427 +0200
+@@ -8,9 +8,12 @@ IMAGES = ./* ../media/design/svg/dash-to
+ TOLOCALIZE = src/extension.js src/prefs.js src/appIcons.js src/taskbar.js
  MSGSRC = $(wildcard po/*.po)
  ifeq ($(strip $(DESTDIR)),)
 +	INSTALLTYPE = local
@@ -14,7 +14,7 @@ diff -up dash-to-panel-55/Makefile.orig dash-to-panel-55/Makefile
  endif
  INSTALLNAME = dash-to-panel@jderose9.github.com
  
-@@ -71,6 +74,12 @@ install-local: _build
+@@ -69,6 +72,12 @@ install-local: _build
  	rm -rf $(INSTALLBASE)/$(INSTALLNAME)
  	mkdir -p $(INSTALLBASE)/$(INSTALLNAME)
  	cp -r ./_build/* $(INSTALLBASE)/$(INSTALLNAME)/
