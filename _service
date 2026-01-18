@@ -1,0 +1,8 @@
+<services>
+  <service name="download_files" mode="trylocal"/>
+  <service name="verify_file">
+    <param name="file">gnome-shell-extension-dash-to-panel-72.tar.gz</param>
+    <param name="verifier">sha256</param>
+    <param name="checksum">42fe9e4dfaee72cfb7f6b21393c15e598c0087dca05f0eca73fcea7e0928cd3a</param>
+  </service>
+</services>

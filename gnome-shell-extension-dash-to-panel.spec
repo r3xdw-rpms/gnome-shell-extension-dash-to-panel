@@ -3,7 +3,7 @@
 
 Name:           gnome-shell-extension-%{ename}
 Version:        72
-Release:        1%{?dist}
+Release:        1%{?dist}.1
 Summary:        Integrated icon taskbar and status panel for Gnome Shell
 License:        GPL-2.0-or-later
 URL:            https://github.com/home-sweet-gnome/dash-to-panel
@@ -11,7 +11,11 @@ Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  gettext
 BuildRequires:  make
-BuildRequires:  %{_bindir}/glib-compile-schemas
+%if 0%{?suse_version}
+BuildRequires:  glib2-tools
+%else
+BuildRequires:  glib2
+%endif
 Requires:       gnome-shell >= 45~rc
 
 %description
@@ -30,6 +34,11 @@ applications.
 %install
 %make_install VERSION=%{version}
 rm -v %{buildroot}%{extdir}/{COPYING,README.md}
+# NOTE: due to unknown reason %%{extdir}/panelManager.js becomes executable on
+#       openSUSE and that triggers a linter
+%if 0%{?suse_version}
+chmod -x %{buildroot}%{extdir}/*.js
+%endif
 
 %find_lang %{ename}
 
@@ -38,8 +47,20 @@ rm -v %{buildroot}%{extdir}/{COPYING,README.md}
 %doc README.md
 %{extdir}/
 %{_datadir}/glib-2.0/schemas/org.gnome.shell.extensions.%{ename}.gschema.xml
+%if 0%{?suse_version}
+%dir %{_datadir}/gnome-shell
+%dir %{_datadir}/gnome-shell/extensions
+%endif
 
 %changelog
+* Fri Jan 16 2026 Eugene Zamriy <eugene@zamriy.ru> - 72-1.1
+- initial build for R3XDW openSUSE Leap 16.0 repository
+- change glib-compile-schemas binary build requirement to glib2-tools on SUSE
+  and to glib2 on other distros to fix OBS dependency solver error
+- remove executable bit from .js files to satisfy rpmlint in OBS
+- explicitly own /usr/share/gnome-shell/extensions directory on SUSE
+  to fix OBS error
+
 * Mon Nov 17 2025 Dominik Mierzejewski <dominik@greysector.net> - 72-1
 - update to 72 (resolves rhbz#2403534)
 
